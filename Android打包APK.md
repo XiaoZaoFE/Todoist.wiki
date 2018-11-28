@@ -48,3 +48,4 @@ android {
 ```
 cd android && ./gradlew assembleRelease
 ```
+APK文件在 android/app/build/outputs/apk 目录下
