@@ -49,3 +49,37 @@ android {
 cd android && ./gradlew assembleRelease
 ```
 APK文件在 android/app/build/outputs/apk 目录下
+
+### APK体积优化
+release移除x86
+debug保留
+
+```
+  defaultConfig {
+        ...
+        ndk {
+            abiFilters "armeabi-v7a"//, "x86"
+        }
+    }
+    splits {
+        abi {
+            ...
+            include "armeabi-v7a"//, "x86"
+        }
+    }
+buildTypes {
+        debug {
+            ndk {
+                abiFilters "armeabi-v7a", "x86"
+            }
+        }
+        release {
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            signingConfig signingConfigs.release
+            ndk {
+                abiFilters "armeabi-v7a"
+            }
+        }
+    }
+```
